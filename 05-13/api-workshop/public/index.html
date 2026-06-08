@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>API Workshop</title>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #0d0d0d; color: #e8e8e8; font-family: system-ui, sans-serif; padding: 2rem; }
+    h1 { font-size: 1.6rem; margin-bottom: 0.5rem; }
+    p { color: #888; font-size: 0.9rem; margin-bottom: 2rem; }
+    .card { background: #141414; border: 1px solid #222; border-radius: 10px; margin-bottom: 1rem; overflow: hidden; }
+    .card.ok { border-color: #00ff88; }
+    .card.fail { border-color: #ff4757; }
+    .header { display: flex; align-items: center; gap: 12px; padding: 14px 16px; cursor: pointer; }
+    .method { font-family: 'JetBrains Mono', monospace; font-size: 11px; padding: 2px 7px; border-radius: 4px; font-weight: 700; }
+    .GET { background: #00ff8822; color: #00ff88; }
+    .POST { background: #4ecdc422; color: #4ecdc4; }
+    .DELETE { background: #ff475722; color: #ff4757; }
+    .path { font-family: 'JetBrains Mono', monospace; font-size: 13px; }
+    .title { font-size: 13px; color: #888; }
+    .check { margin-left: auto; }
+    .body { display: none; padding: 16px; border-top: 1px solid #222; }
+    .body.open { display: block; }
+    .desc { font-size: 13px; color: #aaa; margin-bottom: 14px; line-height: 1.6; }
+    .inputs { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
+    input { background: #000; border: 1px solid #333; border-radius: 6px; color: #e8e8e8; font-family: 'JetBrains Mono', monospace; font-size: 12px; padding: 5px 9px; outline: none; }
+    button { background: #00ff88; color: #000; border: none; border-radius: 6px; padding: 6px 14px; font-weight: 700; font-size: 13px; cursor: pointer; }
+    .resp { display: none; margin-top: 12px; background: #000; border-radius: 6px; padding: 12px; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.7; white-space: pre; }
+    .ok-text { color: #00ff88; }
+    .err-text { color: #ff4757; }
+  </style>
+</head>
+<body>
+<h1>API Workshop</h1>
+<p>Servidor corriendo en <code>localhost:3000</code>. Expandí cada actividad y probá tu endpoint.</p>
+
+<div id="root"></div>
+
+<script>
+const BASE = "";
+const tasks = [
+  {
+    id: 1, method: "GET", path: "/", title: "Ruta raíz",
+    desc: "Respondé con un JSON que tenga una propiedad `mensaje`.",
+    run: async () => { const r = await fetch(BASE+"/"); return {status:r.status, body:await r.json()}; },
+    check: async () => { const r = await fetch(BASE+"/"); const j = await r.json(); return typeof j.mensaje==="string"; }
+  },
+  {
+    id: 2, method: "GET", path: "/productos", title: "Lista de productos",
+    desc: "Devolvé el array `productos` completo.",
+    run: async () => { const r = await fetch(BASE+"/productos"); return {status:r.status, body:await r.json()}; },
+    check: async () => { const r = await fetch(BASE+"/productos"); const j = await r.json(); return Array.isArray(j) && j.length>0; }
+  },
+  {
+    id: 3, method: "GET", path: "/productos/:id", title: "Un producto por ID",
+    desc: "Buscá el producto con ese ID. Si no existe, respondé 404.",
+    inputs: [{id:"i3", type:"number", value:"1", width:"70px"}],
+    run: async () => { const id=document.getElementById("i3").value; const r=await fetch(`${BASE}/productos/${id}`); return {status:r.status, body:await r.json()}; },
+    check: async () => { const r=await fetch(BASE+"/productos/1"); const j=await r.json(); return j&&j.id===1; }
+  },
+  {
+    id: 4, method: "POST", path: "/productos", title: "Crear producto",
+    desc: "Recibí { nombre, precio } del body y agregalo al array. Respondé 201.",
+    inputs: [{id:"i4n", type:"text", value:"Auriculares", width:"120px"}, {id:"i4p", type:"number", value:"25000", width:"90px"}],
+    run: async () => {
+      const nombre=document.getElementById("i4n").value;
+      const precio=Number(document.getElementById("i4p").value);
+      const r=await fetch(BASE+"/productos",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({nombre,precio})});
+      return {status:r.status, body:await r.json()};
+    },
+    check: async () => {
+      const r=await fetch(BASE+"/productos",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({nombre:"Test",precio:1})});
+      return r.status===201;
+    }
+  },
+  {
+    id: 5, method: "DELETE", path: "/productos/:id", title: "Eliminar producto",
+    desc: "Eliminá el producto con ese ID. Si no existe, 404.",
+    inputs: [{id:"i5", type:"number", value:"1", width:"70px"}],
+    run: async () => { const id=document.getElementById("i5").value; const r=await fetch(`${BASE}/productos/${id}`,{method:"DELETE"}); return {status:r.status, body:await r.json()}; },
+    check: async () => { const r=await fetch(BASE+"/productos/9999",{method:"DELETE"}); return r.status===404; }
+  }
+];
+
+const done = new Set();
+
+function render() {
+  const root = document.getElementById("root");
+  root.innerHTML = tasks.map(t => `
+    <div class="card ${done.has(t.id)?"ok":""}" id="card-${t.id}">
+      <div class="header" onclick="toggle(${t.id})">
+        <span class="method ${t.method}">${t.method}</span>
+        <span class="path">${t.path}</span>
+        <span class="title">— ${t.title}</span>
+        <span class="check">${done.has(t.id)?"✓ ":""}</span>
+      </div>
+      <div class="body" id="body-${t.id}">
+        <div class="desc">${t.desc}</div>
+        ${t.inputs ? `<div class="inputs">${t.inputs.map(i=>`<input id="${i.id}" type="${i.type}" value="${i.value}" style="width:${i.width}"/>`).join("")}</div>` : ""}
+        <button onclick="run(${t.id})">▶ Probar</button>
+        <div class="resp" id="resp-${t.id}"></div>
+      </div>
+    </div>
+  `).join("");
+}
+
+function toggle(id) {
+  const b = document.getElementById(`body-${id}`);
+  b.classList.toggle("open");
+}
+
+async function run(id) {
+  const task = tasks.find(t=>t.id===id);
+  const resp = document.getElementById(`resp-${id}`);
+  const card = document.getElementById(`card-${id}`);
+  resp.style.display = "block";
+  resp.textContent = "Probando...";
+  resp.className = "resp";
+  try {
+    const result = await task.run();
+    const ok = await task.check().catch(()=>false);
+    resp.textContent = `Status: ${result.status}\n${JSON.stringify(result.body, null, 2)}`;
+    resp.classList.add(ok?"ok-text":"err-text");
+    card.className = `card ${ok?"ok":"fail"}`;
+    if (ok) done.add(id);
+  } catch(e) {
+    resp.textContent = "Error: no se pudo conectar. ¿Corriste 'node server.js'?";
+    resp.classList.add("err-text");
+  }
+}
+
+render();
+document.getElementById("body-1").classList.add("open");
+</script>
+</body>
+</html>

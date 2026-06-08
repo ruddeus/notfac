@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DEAD BEATS DEV — Cuestionario Full Stack</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;700&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-0:#08060d;
+    --bg-1:#11091a;
+    --bg-2:#1a0f24;
+    --pink:#ff4d8d;
+    --pink-soft:#ffa3c2;
+    --pink-glow:#ff1f6e;
+    --blood:#c8102e;
+    --gold:#d4af37;
+    --gold-soft:#ead079;
+    --bone:#f3ead8;
+    --ink:#e9d8ee;
+    --muted:#9c8aa8;
+    --line:rgba(255,77,141,.18);
+    --line-soft:rgba(255,77,141,.08);
+    --good:#7fffa3;
+    --good-bg:rgba(60,180,90,.14);
+    --bad:#ff7a7a;
+    --bad-bg:rgba(200,16,46,.18);
+    --warn:#ffcf6b;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Cormorant Garamond", Georgia, serif;
+    background:
+      radial-gradient(1200px 600px at 80% -10%, rgba(255,77,141,.18), transparent 60%),
+      radial-gradient(900px 500px at -10% 100%, rgba(200,16,46,.18), transparent 55%),
+      radial-gradient(600px 400px at 50% 50%, rgba(120,30,180,.10), transparent 70%),
+      var(--bg-0);
+    color:var(--ink);
+    min-height:100vh;
+    line-height:1.5;
+    overflow-x:hidden;
+  }
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    background-image:
+      repeating-linear-gradient(0deg, rgba(255,255,255,.012) 0 1px, transparent 1px 3px),
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .25 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    pointer-events:none;
+    opacity:.4;
+    z-index:1;
+  }
+
+  /* ═══ HEADER ═══ */
+  .stage{
+    position:relative;
+    max-width:880px;
+    margin:0 auto;
+    padding:32px 20px 80px;
+    z-index:2;
+  }
+  .hero{
+    position:relative;
+    padding:36px 28px 32px;
+    border:1px solid var(--line);
+    border-radius:18px;
+    background:
+      linear-gradient(160deg, rgba(255,77,141,.06), rgba(0,0,0,.4) 60%),
+      linear-gradient(180deg, var(--bg-1), var(--bg-2));
+    overflow:hidden;
+    margin-bottom:28px;
+  }
+  .hero::before{
+    content:"";
+    position:absolute; top:-40%; right:-10%;
+    width:480px; height:480px;
+    background:radial-gradient(circle, rgba(255,77,141,.22), transparent 65%);
+    pointer-events:none;
+  }
+  .hero::after{
+    content:"";
+    position:absolute; bottom:-50%; left:-10%;
+    width:380px; height:380px;
+    background:radial-gradient(circle, rgba(200,16,46,.18), transparent 60%);
+    pointer-events:none;
+  }
+  .hero-grid{
+    position:relative;
+    display:grid;
+    grid-template-columns: 1fr 130px;
+    gap:24px;
+    align-items:center;
+  }
+  .eyebrow{
+    font-family:"Cinzel", serif;
+    font-size:11px;
+    letter-spacing:.42em;
+    color:var(--pink);
+    text-transform:uppercase;
+    margin-bottom:10px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{
+    content:""; width:28px; height:1px; background:var(--pink);
+  }
+  h1{
+    font-family:"UnifrakturMaguntia", "Cinzel", serif;
+    font-weight:400;
+    font-size:clamp(34px, 6vw, 54px);
+    line-height:.95;
+    margin:0 0 12px;
+    color:var(--bone);
+    text-shadow: 0 0 22px rgba(255,77,141,.25);
+  }
+  .h1-sub{
+    font-family:"Cinzel", serif;
+    font-weight:700;
+    letter-spacing:.18em;
+    font-size:13px;
+    color:var(--gold);
+    text-transform:uppercase;
+    margin-bottom:16px;
+  }
+  .lore{
+    font-style:italic;
+    font-size:17px;
+    color:var(--ink);
+    opacity:.85;
+    max-width:520px;
+    border-left:2px solid var(--pink);
+    padding-left:14px;
+  }
+  .lore em{ color:var(--pink-soft); font-style:normal; font-weight:600 }
+
+  /* Avatar / Reaper SVG */
+  .reaper{
+    width:130px; height:170px;
+    position:relative;
+    filter: drop-shadow(0 0 18px rgba(255,77,141,.4));
+  }
+
+  /* ═══ STATS BAR ═══ */
+  .topbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:8px;
+    font-family:"Cinzel", serif;
+    font-size:11px;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--muted);
+  }
+  .topbar .right{ color:var(--bone) }
+  .topbar .right .num{ color:var(--pink); font-weight:700 }
+
+  .progress{
+    height:5px;
+    background:rgba(255,255,255,.05);
+    border:1px solid var(--line-soft);
+    border-radius:99px;
+    overflow:hidden;
+    margin-bottom:24px;
+    position:relative;
+  }
+  .progress > div{
+    height:100%;
+    background:linear-gradient(90deg, var(--blood), var(--pink), var(--gold));
+    border-radius:99px;
+    transition:width .35s cubic-bezier(.5,0,.2,1);
+    box-shadow: 0 0 12px rgba(255,77,141,.6);
+  }
+
+  /* ═══ CARD ═══ */
+  .card{
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:28px 26px;
+    background:
+      linear-gradient(180deg, rgba(255,77,141,.04), transparent 30%),
+      var(--bg-1);
+    box-shadow: 0 24px 60px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.03);
+    position:relative;
+  }
+  .card-deco{
+    position:absolute; top:-1px; left:24px;
+    width:60px; height:2px;
+    background:linear-gradient(90deg, var(--pink), transparent);
+  }
+
+  .badge{
+    display:inline-block;
+    font-family:"Cinzel", serif;
+    font-size:10px;
+    letter-spacing:.28em;
+    text-transform:uppercase;
+    padding:5px 12px;
+    border-radius:99px;
+    border:1px solid;
+    margin-bottom:18px;
+    font-weight:700;
+  }
+  .badge.single{ color:var(--pink-soft); border-color:rgba(255,163,194,.4); background:rgba(255,77,141,.08) }
+  .badge.multi { color:#d8c0ff; border-color:rgba(180,130,255,.4); background:rgba(120,60,200,.12) }
+  .badge.match { color:var(--gold-soft); border-color:rgba(212,175,55,.4); background:rgba(212,175,55,.08) }
+  .badge.order { color:#ffb39c; border-color:rgba(255,140,100,.4); background:rgba(255,80,40,.08) }
+  .badge.open  { color:#9cffd6; border-color:rgba(120,255,180,.4); background:rgba(60,200,120,.08) }
+
+  .qtext{
+    font-family:"Cormorant Garamond", serif;
+    font-size:21px;
+    font-weight:500;
+    color:var(--bone);
+    line-height:1.45;
+    margin-bottom:14px;
+  }
+
+  pre.code{
+    background:#04020a;
+    border:1px solid rgba(255,77,141,.22);
+    border-radius:10px;
+    padding:16px 18px;
+    font-family:"JetBrains Mono", monospace;
+    font-size:13px;
+    color:#ffd1e1;
+    overflow-x:auto;
+    line-height:1.65;
+    margin:0 0 22px;
+    box-shadow: inset 0 0 0 1px rgba(0,0,0,.4), 0 4px 16px rgba(255,77,141,.06);
+    position:relative;
+  }
+  pre.code::before{
+    content:"// reaper.js";
+    display:block;
+    font-family:"Cinzel", serif;
+    font-size:9px;
+    letter-spacing:.3em;
+    color:var(--pink);
+    margin-bottom:10px;
+    padding-bottom:8px;
+    border-bottom:1px dashed rgba(255,77,141,.2);
+    text-transform:uppercase;
+  }
+
+  .hint{
+    font-family:"Cinzel", serif;
+    font-size:10px;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin-bottom:14px;
+  }
+
+  /* ═══ OPTIONS ═══ */
+  .opt{
+    display:flex; gap:14px;
+    padding:14px 16px;
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:10px;
+    cursor:pointer;
+    margin-bottom:10px;
+    background:rgba(255,255,255,.015);
+    transition:all .18s ease;
+    user-select:none;
+    align-items:flex-start;
+    position:relative;
+    overflow:hidden;
+  }
+  .opt:hover{
+    border-color:rgba(255,77,141,.4);
+    background:rgba(255,77,141,.04);
+    transform:translateX(2px);
+  }
+  .opt.locked{ cursor:default; transform:none }
+  .opt.locked:hover{ border-color:rgba(255,255,255,.08); background:rgba(255,255,255,.015) }
+  .opt.selected{
+    border-color:var(--pink);
+    background:rgba(255,77,141,.1);
+    box-shadow: 0 0 0 1px rgba(255,77,141,.4), 0 0 16px rgba(255,77,141,.12);
+  }
+  .opt.right{
+    border-color:rgba(127,255,163,.5);
+    background:var(--good-bg);
+    color:var(--good);
+  }
+  .opt.wrong{
+    border-color:rgba(255,122,122,.5);
+    background:var(--bad-bg);
+    color:var(--bad);
+  }
+
+  .opt-letter{
+    font-family:"Cinzel", serif;
+    font-weight:700;
+    font-size:13px;
+    color:var(--pink);
+    min-width:20px;
+    padding-top:2px;
+  }
+  .opt.right .opt-letter{ color:var(--good) }
+  .opt.wrong .opt-letter{ color:var(--bad) }
+
+  .opt-text{ font-size:16px; line-height:1.5; flex:1 }
+
+  .checkbox{
+    width:16px; height:16px;
+    border:2px solid rgba(255,255,255,.25);
+    border-radius:3px;
+    margin-top:3px;
+    flex-shrink:0;
+    transition:.18s;
+  }
+  .opt.selected .checkbox{ background:var(--pink); border-color:var(--pink) }
+  .opt.right .checkbox{ background:var(--good); border-color:var(--good) }
+  .opt.wrong .checkbox{ background:var(--bad); border-color:var(--bad) }
+
+  /* ═══ MATCH / ORDER ═══ */
+  .pair{
+    display:grid;
+    grid-template-columns:170px 1fr;
+    gap:12px;
+    align-items:center;
+    margin-bottom:10px;
+  }
+  .pair-key{
+    padding:11px 14px;
+    background:rgba(0,0,0,.35);
+    border:1px solid rgba(212,175,55,.25);
+    border-radius:8px;
+    font-family:"JetBrains Mono", monospace;
+    font-size:12px;
+    color:var(--gold-soft);
+    font-weight:500;
+  }
+  select.dropdown{
+    padding:11px 14px;
+    border:1px solid rgba(255,255,255,.12);
+    border-radius:8px;
+    font-size:14px;
+    font-family:"Cormorant Garamond", serif;
+    background:rgba(0,0,0,.3);
+    color:var(--ink);
+    cursor:pointer;
+    transition:.18s;
+    width:100%;
+  }
+  select.dropdown:hover{ border-color:rgba(255,77,141,.4) }
+  select.dropdown:focus{ outline:none; border-color:var(--pink); box-shadow:0 0 0 2px rgba(255,77,141,.2) }
+  select.dropdown.right{ border-color:var(--good); background:var(--good-bg); color:var(--good) }
+  select.dropdown.wrong{ border-color:var(--bad); background:var(--bad-bg); color:var(--bad) }
+  select.dropdown:disabled{ opacity:.85 }
+  .pair-pos{
+    font-family:"Cinzel", serif;
+    font-weight:700;
+    font-size:11px;
+    letter-spacing:.18em;
+    color:var(--pink);
+    text-transform:uppercase;
+  }
+
+  /* ═══ OPEN ═══ */
+  textarea{
+    width:100%;
+    min-height:140px;
+    padding:14px 16px;
+    border:1px solid rgba(255,255,255,.12);
+    border-radius:10px;
+    background:rgba(0,0,0,.3);
+    color:var(--ink);
+    font-family:"JetBrains Mono", monospace;
+    font-size:13px;
+    line-height:1.65;
+    resize:vertical;
+    outline:none;
+    box-sizing:border-box;
+    transition:.18s;
+  }
+  textarea:focus{ border-color:var(--pink); box-shadow:0 0 0 2px rgba(255,77,141,.2) }
+  textarea::placeholder{ color:var(--muted); font-style:italic }
+  textarea:disabled{ opacity:.6 }
+
+  /* ═══ FEEDBACK ═══ */
+  .feedback{
+    margin-top:18px;
+    padding:16px 18px;
+    border-radius:10px;
+    font-size:15px;
+    line-height:1.55;
+    border:1px solid;
+    position:relative;
+    overflow:hidden;
+  }
+  .feedback.right{ background:var(--good-bg); border-color:rgba(127,255,163,.35); color:#c8ffda }
+  .feedback.wrong{ background:var(--bad-bg); border-color:rgba(255,122,122,.35); color:#ffd1d1 }
+  .feedback.open { background:rgba(120,60,200,.1); border-color:rgba(180,130,255,.35); color:#e6d6ff }
+  .feedback-title{
+    font-family:"Cinzel", serif;
+    font-weight:700;
+    font-size:12px;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    margin-bottom:8px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .order-correct{
+    margin-top:12px;
+    padding:12px 14px;
+    background:rgba(127,255,163,.06);
+    border:1px solid rgba(127,255,163,.25);
+    border-radius:8px;
+    font-size:14px;
+    color:#c8ffda;
+  }
+  .order-correct strong{
+    font-family:"Cinzel", serif;
+    font-size:11px;
+    letter-spacing:.2em;
+    color:var(--good);
+    text-transform:uppercase;
+    display:block;
+    margin-bottom:6px;
+  }
+
+  /* ═══ BUTTONS ═══ */
+  .btn{
+    padding:11px 22px;
+    border:1px solid;
+    border-radius:8px;
+    font-family:"Cinzel", serif;
+    font-size:11px;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    font-weight:700;
+    cursor:pointer;
+    transition:.18s;
+    background:transparent;
+    white-space:nowrap;
+  }
+  .btn:disabled{ opacity:.35; cursor:not-allowed }
+  .btn-primary{
+    background:linear-gradient(135deg, var(--pink-glow), var(--blood));
+    border-color:var(--pink-glow);
+    color:#fff;
+    box-shadow: 0 6px 20px rgba(255,77,141,.3);
+  }
+  .btn-primary:hover:not(:disabled){
+    transform:translateY(-1px);
+    box-shadow: 0 8px 26px rgba(255,77,141,.45);
+  }
+  .btn-ghost{ color:var(--muted); border-color:rgba(255,255,255,.1) }
+  .btn-ghost:hover:not(:disabled){ color:var(--ink); border-color:var(--line) }
+  .btn-gold{
+    background:linear-gradient(135deg, var(--gold), #b8902a);
+    border-color:var(--gold);
+    color:#1a0a00;
+    box-shadow:0 6px 20px rgba(212,175,55,.25);
+  }
+  .btn-gold:hover:not(:disabled){ transform:translateY(-1px) }
+
+  /* ═══ NAV ═══ */
+  .nav{
+    margin-top:26px;
+    padding-top:20px;
+    border-top:1px solid var(--line-soft);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:16px;
+    flex-wrap:wrap;
+  }
+  .dots{
+    display:flex; gap:4px; flex-wrap:wrap; justify-content:center; max-width:380px; flex:1;
+  }
+  .dot{
+    width:9px; height:9px;
+    border-radius:50%;
+    background:rgba(255,255,255,.1);
+    cursor:pointer;
+    transition:.15s;
+    flex-shrink:0;
+  }
+  .dot:hover{ transform:scale(1.4) }
+  .dot.cur{ background:var(--pink); outline:2px solid rgba(255,77,141,.3); outline-offset:2px }
+  .dot.ok{ background:var(--good) }
+  .dot.no{ background:var(--bad) }
+  .dot.open{ background:#b48aff }
+
+  /* ═══ SCORE SCREEN ═══ */
+  .score-stage{
+    text-align:center;
+    padding:30px 20px;
+    position:relative;
+  }
+  .score-pct{
+    font-family:"UnifrakturMaguntia", serif;
+    font-size:clamp(80px, 18vw, 140px);
+    font-weight:400;
+    line-height:.9;
+    text-shadow: 0 0 40px currentColor;
+    margin:0;
+  }
+  .score-pct.high{ color:var(--gold) }
+  .score-pct.mid{ color:var(--pink) }
+  .score-pct.low{ color:var(--blood) }
+  .score-msg{
+    font-family:"Cormorant Garamond", serif;
+    font-style:italic;
+    font-size:19px;
+    color:var(--ink);
+    opacity:.85;
+    max-width:480px;
+    margin:14px auto 0;
+    line-height:1.5;
+  }
+  .score-msg::before, .score-msg::after{
+    content:"❦";
+    color:var(--pink);
+    margin:0 10px;
+    opacity:.6;
+  }
+  .stat-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:14px;
+    max-width:520px;
+    margin:32px auto;
+  }
+  .stat{
+    padding:18px 12px;
+    border-radius:12px;
+    border:1px solid;
+    background:rgba(0,0,0,.25);
+  }
+  .stat .num{
+    font-family:"Cinzel", serif;
+    font-size:36px;
+    font-weight:900;
+    line-height:1;
+  }
+  .stat .lab{
+    font-family:"Cinzel", serif;
+    font-size:10px;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin-top:8px;
+  }
+  .stat.ok{ border-color:rgba(127,255,163,.3) }
+  .stat.ok .num{ color:var(--good) }
+  .stat.no{ border-color:rgba(255,122,122,.3) }
+  .stat.no .num{ color:var(--bad) }
+  .stat.op{ border-color:rgba(180,130,255,.3) }
+  .stat.op .num{ color:#b48aff }
+
+  .review-dots{
+    display:flex; gap:8px; justify-content:center; flex-wrap:wrap;
+    max-width:520px; margin:0 auto 28px;
+  }
+  .review-dot{
+    width:34px; height:34px;
+    border-radius:50%;
+    border:2px solid;
+    display:flex; align-items:center; justify-content:center;
+    font-family:"Cinzel", serif; font-weight:700; font-size:11px;
+    cursor:pointer;
+    transition:.15s;
+  }
+  .review-dot:hover{ transform:scale(1.15) }
+  .review-dot.ok{ border-color:var(--good); color:var(--good); background:var(--good-bg) }
+  .review-dot.no{ border-color:var(--bad); color:var(--bad); background:var(--bad-bg) }
+  .review-dot.op{ border-color:#b48aff; color:#b48aff; background:rgba(180,130,255,.12) }
+  .review-dot.skip{ border-color:rgba(255,255,255,.15); color:var(--muted) }
+
+  .actions{ display:flex; gap:12px; justify-content:center; flex-wrap:wrap }
+
+  /* ═══ DECORATIVE CORNERS ═══ */
+  .corner{
+    position:absolute;
+    width:30px; height:30px;
+    border-color:var(--pink);
+    opacity:.4;
+  }
+  .corner.tl{ top:8px; left:8px; border-top:2px solid; border-left:2px solid }
+  .corner.tr{ top:8px; right:8px; border-top:2px solid; border-right:2px solid }
+  .corner.bl{ bottom:8px; left:8px; border-bottom:2px solid; border-left:2px solid }
+  .corner.br{ bottom:8px; right:8px; border-bottom:2px solid; border-right:2px solid }
+
+  /* Footer */
+  .sig{
+    text-align:center;
+    margin-top:50px;
+    font-family:"Cinzel", serif;
+    font-size:10px;
+    letter-spacing:.3em;
+    color:var(--muted);
+    text-transform:uppercase;
+  }
+  .sig::before, .sig::after{ content:"❦ "; color:var(--pink); opacity:.5 }
+
+  @media (max-width: 600px){
+    .hero-grid{ grid-template-columns:1fr; gap:0 }
+    .reaper{ display:none }
+    .pair{ grid-template-columns:1fr; gap:6px }
+    .pair-key{ font-size:11px }
+    .stage{ padding:20px 14px 60px }
+    .card{ padding:22px 18px }
+    .stat-grid{ gap:8px }
+    .stat .num{ font-size:28px }
+    .nav{ flex-direction:column }
+  }
+
+  /* Animaciones */
+  @keyframes fadeUp{
+    from{ opacity:0; transform:translateY(10px) }
+    to{ opacity:1; transform:none }
+  }
+  .anim{ animation: fadeUp .35s ease both }
+
+  @keyframes pulse{
+    0%,100%{ filter: drop-shadow(0 0 18px rgba(255,77,141,.4)) }
+    50%   { filter: drop-shadow(0 0 28px rgba(255,77,141,.7)) }
+  }
+  .reaper{ animation: pulse 3.5s ease-in-out infinite }
+</style>
+</head>
+<body>
+<div class="stage">
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="corner tl"></div><div class="corner tr"></div>
+    <div class="corner bl"></div><div class="corner br"></div>
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">DEAD BEATS · DEV EDITION</div>
+        <h1>Cuestionario Full Stack</h1>
+        <div class="h1-sub">Reaper's Apprentice Exam · 40 souls</div>
+        <p class="lore">
+          Bienvenido al inframundo del backend, mortal. La cosechadora <em>Calliope</em> bajó las tarifas para los devs:
+          si tu código no compila, tu alma cuenta como pago. Cuarenta preguntas, cinco tipos, cero piedad.
+        </p>
+      </div>
+      <!-- Reaper SVG -->
+      <svg class="reaper" viewBox="0 0 130 170" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="hair" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#ffb3ce"/>
+            <stop offset="100%" stop-color="#ff4d8d"/>
+          </linearGradient>
+          <linearGradient id="cloak" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1a0a14"/>
+            <stop offset="100%" stop-color="#08040a"/>
+          </linearGradient>
+          <linearGradient id="blade" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#fff"/>
+            <stop offset="60%" stop-color="#ffd1e1"/>
+            <stop offset="100%" stop-color="#ff4d8d"/>
+          </linearGradient>
+        </defs>
+        <!-- Scythe pole -->
+        <rect x="92" y="10" width="3" height="150" fill="#2a1810" rx="1"/>
+        <!-- Scythe blade -->
+        <path d="M 92 12 Q 60 5 40 30 Q 70 22 95 28 Z" fill="url(#blade)" stroke="#fff" stroke-width=".5"/>
+        <!-- Cloak body -->
+        <path d="M 25 90 Q 15 130 28 165 L 90 165 Q 100 130 88 90 Z" fill="url(#cloak)" stroke="#3a1c2a" stroke-width="1"/>
+        <!-- Hood -->
+        <path d="M 30 70 Q 28 45 58 35 Q 88 40 88 75 L 85 90 Q 60 80 32 90 Z" fill="url(#cloak)" stroke="#3a1c2a" stroke-width="1"/>
+        <!-- Hair strands -->
+        <path d="M 38 78 Q 36 110 32 140" stroke="url(#hair)" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M 80 78 Q 84 110 86 140" stroke="url(#hair)" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M 48 80 L 50 105" stroke="url(#hair)" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <path d="M 70 80 L 72 105" stroke="url(#hair)" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <!-- Crown -->
+        <path d="M 45 38 L 48 28 L 52 35 L 58 25 L 64 33 L 70 25 L 74 33 L 78 28 L 80 38 Z"
+              fill="#d4af37" stroke="#8a6a1a" stroke-width=".8"/>
+        <circle cx="58" cy="32" r="1.2" fill="#c8102e"/>
+        <circle cx="68" cy="32" r="1.2" fill="#c8102e"/>
+        <!-- Face shadow -->
+        <ellipse cx="59" cy="62" rx="18" ry="14" fill="#0a0510"/>
+        <!-- Eyes glow -->
+        <circle cx="52" cy="60" r="2" fill="#ff4d8d"/>
+        <circle cx="66" cy="60" r="2" fill="#ff4d8d"/>
+        <circle cx="52" cy="60" r="1" fill="#fff"/>
+        <circle cx="66" cy="60" r="1" fill="#fff"/>
+      </svg>
+    </div>
+  </header>
+
+  <!-- QUIZ ROOT -->
+  <div id="root"></div>
+
+  <div class="sig">END OF A LIFE · CYCLE</div>
+</div>
+
+<script>
+const ALL_QUESTIONS = [
+  { id:1, type:"single", text:"Una aplicación necesita crear un nuevo producto en la base de datos. El frontend envía los datos al backend. ¿Cuál es el método HTTP más adecuado?",
+    options:["GET","DELETE","POST","OPTIONS"], correct:2,
+    explanation:"POST se usa para crear nuevos recursos. GET es solo para consultar, DELETE para eliminar. POST es el método semánticamente correcto cuando se envía información para registrar algo nuevo." },
+  { id:2, type:"multi", text:"Dado el siguiente código JavaScript, seleccioná todas las afirmaciones correctas:",
+    code:`let a = null\nlet b = undefined\nlet c = 0\nlet d = ""`,
+    options:['typeof a devuelve "object".','typeof b devuelve "null".','Boolean(c) devuelve false.','Boolean(d) devuelve true.'],
+    correct:[0,2],
+    explanation:'typeof null devuelve "object" (bug histórico de JS). typeof undefined devuelve "undefined". 0 y "" son falsy, por lo que Boolean(0) y Boolean("") son false.' },
+  { id:3, type:"match", text:"En Express, relacioná cada propiedad con su descripción correcta.",
+    pairs:[
+      {key:"req.params", value:"Parámetros dinámicos de la URL (ej: /users/:id)"},
+      {key:"req.body", value:"Datos enviados en el cuerpo de la petición"},
+      {key:"req.query", value:"Parámetros de la query string (ej: ?page=2)"},
+      {key:"res.status(404).send()", value:"Responde con un código de error HTTP"}],
+    explanation:"Express expone partes de la petición HTTP: params para segmentos dinámicos, body para el cuerpo (requiere middleware express.json()), query para la query string." },
+  { id:4, type:"single", text:"¿Cuál es el problema principal en este código?",
+    code:`app.get("/products", async (req, res) => {\n  const products = await Product.findAll()\n  res.json(products)\n})`,
+    options:["El código es correcto, no hay ningún problema.","Falta manejo de errores: si findAll() falla, la promesa rechazada no es capturada.","El método HTTP debería ser POST para consultar datos.","Sequelize no puede usarse con async/await."],
+    correct:1,
+    explanation:"Sin try/catch, si findAll() falla (por error de DB, por ejemplo), el error no se captura y la respuesta nunca llega al cliente. Siempre se deben manejar errores en rutas async." },
+  { id:5, type:"order", text:"Ordená correctamente los pasos para que el frontend cree un usuario mediante la API REST.",
+    steps:["El frontend muestra confirmación al usuario.","El backend valida los datos recibidos.","El frontend envía un fetch POST con los datos del formulario.","El backend responde con el usuario creado y código 201.","El usuario completa y envía el formulario.","El backend guarda el usuario en la base de datos."],
+    correct:[4,2,1,5,3,0],
+    explanation:"Flujo correcto: usuario completa formulario → frontend envía POST → backend valida → backend guarda en DB → backend responde 201 → frontend muestra confirmación." },
+  { id:6, type:"single", text:"¿Cuál es la forma correcta de agregar dinámicamente un elemento <li> al final de una lista con id='miLista' usando JavaScript?",
+    code:`<ul id="miLista">\n  <li>Ítem 1</li>\n</ul>`,
+    options:['document.miLista.push("Nuevo ítem")','const li = document.createElement("li")\nli.textContent = "Nuevo ítem"\ndocument.getElementById("miLista").appendChild(li)','document.querySelector("miLista").value = "Nuevo ítem"','miLista.innerText += "<li>Nuevo ítem</li>"'],
+    correct:1,
+    explanation:"La forma correcta es crear el elemento con createElement, asignarle contenido con textContent, y agregarlo al padre con appendChild. Las otras opciones usan APIs incorrectas o inexistentes." },
+  { id:7, type:"multi", text:"Seleccioná todas las afirmaciones correctas sobre este fetch:",
+    code:`fetch("/api/products", {\n  method: "POST",\n  headers: { "Content-Type": "application/json" },\n  body: JSON.stringify({ nombre: "Mate", precio: 500 })\n})`,
+    options:["El cuerpo se serializa a JSON antes de enviarse.","El header Content-Type indica al servidor cómo interpretar el body.","Sin ese header, express.json() podría no parsear el body correctamente.","fetch() con method POST realiza la misma operación que un GET."],
+    correct:[0,1,2],
+    explanation:"JSON.stringify serializa el objeto. Content-Type: application/json le indica al servidor el formato del body. Sin ese header, express.json() puede no parsear correctamente. POST y GET son semánticamente distintos." },
+  { id:8, type:"match", text:"Relacioná cada código de estado HTTP con su significado.",
+    pairs:[
+      {key:"200", value:"La operación fue exitosa"},
+      {key:"201", value:"El recurso fue creado correctamente"},
+      {key:"404", value:"El recurso solicitado no existe"},
+      {key:"500", value:"Error interno del servidor"}],
+    explanation:"Códigos 2xx = éxito (200=OK, 201=Created). Códigos 4xx = error del cliente (404=Not Found). Códigos 5xx = error del servidor (500=Internal Server Error)." },
+  { id:9, type:"single", text:"¿Qué hace este middleware en una aplicación Express?",
+    code:`app.use(express.json())`,
+    options:["Sirve archivos estáticos del servidor.","Parsea el cuerpo de las peticiones JSON y lo deja disponible en req.body.","Agrega autenticación automática a todas las rutas.","Convierte todas las respuestas a formato XML."],
+    correct:1,
+    explanation:"express.json() parsea el cuerpo de peticiones con Content-Type: application/json, dejando el resultado disponible en req.body para los controladores." },
+  { id:10, type:"single", text:"¿Cuál afirmación es correcta sobre este código?",
+    code:`<p id="destacado" class="texto">Hola</p>\n\n#destacado { color: red; }\n.texto { color: blue; }`,
+    options:["El texto se verá azul, porque las clases tienen más prioridad.","El texto se verá rojo, porque los ids tienen mayor especificidad que las clases.","El texto no tendrá color porque las reglas se cancelan entre sí.","El texto se verá rojo solo si el elemento está dentro de un <div>."],
+    correct:1,
+    explanation:"En CSS, los selectores de id (#) tienen mayor especificidad que los de clase (.). Por eso #destacado { color: red } tiene prioridad sobre .texto { color: blue }." },
+  { id:11, type:"single", text:"¿Cuál estructura de proyecto respeta mejor la separación de responsabilidades en Node.js con Express?",
+    options:["Un único archivo app.js con todas las rutas, consultas SQL y lógica de negocio.","Carpetas separadas para routes/, controllers/ y models/ donde cada capa tiene una responsabilidad definida.","Poner toda la lógica en el frontend para que el backend solo reenvíe peticiones.","Guardar los datos en variables globales del módulo para evitar una base de datos."],
+    correct:1,
+    explanation:"La separación en capas (routes, controllers, models/services) permite que cada archivo tenga una sola responsabilidad, facilitando el testing, la mantenibilidad y la evolución del sistema." },
+  { id:12, type:"multi", text:"Seleccioná todas las afirmaciones correctas sobre este código:",
+    code:`let x = 5\nif (x = 10) {\n  console.log("Es diez")\n}`,
+    options:["x = 10 dentro del if es una asignación, no una comparación.","El bloque if siempre se ejecuta porque la asignación retorna 10, que es truthy.","x valdrá 5 después de ejecutar el if.","Para comparar correctamente debería usarse x === 10."],
+    correct:[0,1,3],
+    explanation:"x = 10 asigna (no compara). El valor 10 es truthy, así que el bloque siempre se ejecuta. Después, x vale 10 (no 5). Para comparar se debe usar === o ==." },
+  { id:13, type:"single", text:"¿Cuál es el problema en este código?",
+    code:`// Frontend\nfetch("/api/users/42", { method: "DELETE" })\n\n// Backend\napp.get("/api/users/:id", deleteUser)`,
+    options:["La URL es incorrecta, debería ser /users sin el id.","El método HTTP del frontend (DELETE) no coincide con el del backend (GET), la ruta no será atendida.","deleteUser no es un nombre válido para un controlador.","El frontend debería usar POST en lugar de DELETE."],
+    correct:1,
+    explanation:"El cliente envía DELETE pero el backend solo escucha GET para esa ruta. Esto producirá un error 404 o 405 (Method Not Allowed). El contrato HTTP debe coincidir en ambos lados." },
+  { id:14, type:"single", text:"¿Cuál clase de Bootstrap hace que una columna ocupe todo el ancho en pantallas pequeñas y la mitad en pantallas medianas?",
+    options:['class="col col-6"','class="col-sm-12 col-md-6"','class="col-12 col-md-6"','class="full-width half-md"'],
+    correct:2,
+    explanation:"col-12 aplica para el breakpoint base (ancho completo) y col-md-6 aplica a partir de pantallas medianas (la mitad). Bootstrap usa una grilla de 12 columnas con breakpoints responsive." },
+  { id:15, type:"open", text:"Analizá el siguiente endpoint e identificá dos problemas de arquitectura. Proponé cómo mejorar su estructura.",
+    code:`app.post("/orders", async (req, res) => {\n  const { userId, items } = req.body\n  const total = items.reduce((acc, i) => acc + i.price * i.qty, 0)\n  const order = await db.query(\n    \`INSERT INTO orders (user_id, total) VALUES (\${userId}, \${total})\`\n  )\n  res.json(order)\n})`,
+    explanation:"Problemas: (1) La ruta mezcla lógica de negocio (cálculo del total), acceso a datos (SQL directa) y lógica HTTP, violando separación de responsabilidades. (2) La interpolación directa en la query SQL genera vulnerabilidad de SQL Injection. Mejoras: separar lógica en un servicio/repositorio, usar Sequelize o queries parametrizadas, y agregar try/catch para manejar errores." },
+  { id:16, type:"single", text:"¿Qué diferencia hay entre == y === en JavaScript?",
+    options:["No hay diferencia, ambos comparan valor e identidad.","=== compara valor y tipo sin conversión; == puede convertir tipos antes de comparar.","== es más estricto que ===.","=== solo funciona con números."],
+    correct:1,
+    explanation:"=== (igualdad estricta) compara valor Y tipo sin conversión. == (igualdad abstracta) puede aplicar coerción, por ejemplo '5' == 5 es true, pero '5' === 5 es false." },
+  { id:17, type:"multi", text:"Seleccioná todos los valores que son falsy en JavaScript:",
+    options:["0",'"hola"',"null","undefined","[] (array vacío)",'"" (string vacío)'],
+    correct:[0,2,3,5],
+    explanation:'Son falsy: 0, null, undefined, NaN, false y "" (string vacío). [] y {} son truthy aunque estén vacíos, porque son objetos.' },
+  { id:18, type:"single", text:"¿Qué hace event.preventDefault() en el siguiente código?",
+    code:`document.querySelector("form").addEventListener("submit", (event) => {\n  event.preventDefault()\n  enviarDatos()\n})`,
+    options:["Elimina el formulario del DOM.","Evita que el formulario recargue la página al enviarse, permitiendo manejar el submit con JS.","Cancela todas las peticiones fetch activas.","Deshabilita el botón de submit permanentemente."],
+    correct:1,
+    explanation:"preventDefault() cancela el comportamiento por defecto del navegador. En un form submit, el comportamiento por defecto es recargar la página. Al evitarlo, podemos manejar el envío manualmente." },
+  { id:19, type:"single", text:"Un equipo usa Sequelize y quiere buscar un usuario por email. ¿Cuál es la forma correcta?",
+    options:['db.query("SELECT * FROM users WHERE email = req.body.email")',"User.findOne({ where: { email: req.body.email } })","User.getAll().filter(u => u.email === req.body.email)","User.search({ email: req.body.email })"],
+    correct:1,
+    explanation:"Sequelize provee findOne() con la opción where para buscar un registro. Genera SQL de forma segura y parametrizada, evitando SQL Injection. Las otras opciones son incorrectas o inexistentes." },
+  { id:20, type:"match", text:"Relacioná cada método de Sequelize con su función.",
+    pairs:[
+      {key:"Model.findAll()", value:"Devuelve todos los registros de la tabla"},
+      {key:"Model.findByPk(id)", value:"Busca un registro por su clave primaria"},
+      {key:"Model.create(data)", value:"Crea e inserta un nuevo registro"},
+      {key:"Model.destroy({ where })", value:"Elimina registros que cumplan la condición"}],
+    explanation:"Sequelize abstrae las consultas SQL: findAll recupera todo, findByPk busca por PK, create inserta un nuevo registro, destroy elimina registros según la condición." },
+  { id:21, type:"single", text:"¿Cuál es la diferencia entre res.send() y res.json() en Express?",
+    options:["Son idénticos, no hay diferencia.","res.json() serializa el objeto a JSON y establece Content-Type: application/json automáticamente; res.send() envía el contenido tal cual.","res.send() solo funciona con strings; res.json() solo con arrays.","res.json() recarga la página del cliente automáticamente."],
+    correct:1,
+    explanation:"res.json() convierte el objeto a JSON y setea el header Content-Type: application/json automáticamente. res.send() puede enviar strings, buffers u objetos pero sin garantizar ese header." },
+  { id:22, type:"single", text:"¿Qué problema conceptual tiene este código?",
+    code:`app.get("/users", async (req, res) => {\n  const users = await User.findAll()\n  if (!users) {\n    res.status(404).json({ error: "No encontrado" })\n  }\n  res.json(users)\n})`,
+    options:["findAll() no existe en Sequelize.","findAll() siempre devuelve un array (nunca null), por lo que el if nunca se cumple. Además, si se ejecuta el 404, también se intenta ejecutar res.json(users), causando error de cabeceras duplicadas.","El método HTTP debería ser POST.","El código es correcto."],
+    correct:1,
+    explanation:"findAll() devuelve [] si no hay resultados, nunca null. Además, sin return antes de res.status(404), el código continúa y se intenta enviar dos respuestas al cliente. Se debe usar return res.status(404)... o un else." },
+  { id:23, type:"multi", text:"Seleccioná todas las afirmaciones correctas sobre las arrow functions en JavaScript:",
+    options:["No tienen su propio this; heredan el del contexto donde se definen.","Pueden usarse como constructores con new.","Son equivalentes a las funciones regulares en todos los aspectos.","Si tienen una sola expresión, pueden omitir las llaves y el return (return implícito)."],
+    correct:[0,3],
+    explanation:"Las arrow functions no tienen su propio this (heredan del scope léxico) y NO pueden usarse con new. Con una sola expresión, el return es implícito: const doble = x => x * 2." },
+  { id:24, type:"single", text:"¿Qué devuelve el siguiente código?",
+    code:`console.log(typeof null)\nconsole.log(typeof undefined)\nconsole.log(typeof 42)\nconsole.log(typeof "hola")`,
+    options:['"null", "undefined", "number", "string"','"object", "undefined", "number", "string"','"null", "undefined", "integer", "string"','"object", "object", "number", "string"'],
+    correct:1,
+    explanation:'typeof null devuelve "object" (bug histórico de JS). typeof undefined es "undefined", typeof 42 es "number", typeof "hola" es "string".' },
+  { id:25, type:"single", text:"Una aplicación permite actualizar parcialmente los datos de un producto (solo el precio). ¿Qué método HTTP es el más adecuado semánticamente?",
+    options:["GET","POST","PUT","PATCH"], correct:3,
+    explanation:"PATCH se usa para actualizaciones parciales de un recurso. PUT reemplaza el recurso completo. POST crea nuevos recursos. GET solo consulta. Para actualizar un campo, PATCH es el correcto." },
+  { id:26, type:"order", text:"Ordená correctamente el flujo cuando el usuario hace click en 'Eliminar producto' en una SPA.",
+    steps:["El backend elimina el producto de la base de datos.","El usuario hace click en el botón 'Eliminar'.","El frontend actualiza la interfaz eliminando el elemento de la lista.","El frontend ejecuta el event listener del botón.","El backend responde con código 200 o 204.","El frontend envía un fetch DELETE al backend."],
+    correct:[1,3,5,0,4,2],
+    explanation:"Flujo: click del usuario → event listener se ejecuta → fetch DELETE → backend elimina de DB → backend responde → frontend actualiza la UI." },
+  { id:27, type:"single", text:"¿Qué problema tiene este código JavaScript?",
+    code:`const persona = {\n  nombre: "Ana",\n  saludar: () => {\n    console.log("Hola, soy " + this.nombre)\n  }\n}`,
+    options:["El código es correcto y mostrará 'Hola, soy Ana'.","Las arrow functions no tienen su propio this, por lo que this.nombre será undefined.","No se puede definir métodos dentro de objetos literales.","console.log no puede concatenar strings con variables."],
+    correct:1,
+    explanation:"Las arrow functions heredan el this del contexto léxico donde se definen. Dentro de un objeto literal, this no apunta al objeto sino al contexto externo (undefined en modo estricto). Para métodos se deben usar funciones regulares." },
+  { id:28, type:"match", text:"Relacioná cada concepto de arquitectura full stack con su descripción.",
+    pairs:[
+      {key:"Controlador", value:"Recibe la petición HTTP y coordina la respuesta"},
+      {key:"Servicio", value:"Contiene la lógica de negocio de la aplicación"},
+      {key:"Repositorio", value:"Encapsula el acceso a la base de datos"},
+      {key:"Modelo", value:"Define la estructura y validaciones de los datos"}],
+    explanation:"En arquitectura en capas: el controlador maneja HTTP, el servicio tiene lógica de negocio, el repositorio abstrae la persistencia, y el modelo define la estructura de los datos." },
+  { id:29, type:"single", text:"¿Cuál es el resultado de ejecutar este código?",
+    code:`console.log(1 + "2")\nconsole.log("3" - 1)\nconsole.log(true + true)`,
+    options:['"12", 2, 2','3, 2, "truetrue"','"12", "31", 2','"12", NaN, 2'],
+    correct:0,
+    explanation:'1 + "2" concatena porque + con string hace concatenación → "12". "3" - 1 convierte "3" a número → 2. true + true convierte booleans a 1 → 2. JavaScript aplica coerción según el operador.' },
+  { id:30, type:"multi", text:"Seleccioná todas las afirmaciones correctas sobre Promises en JavaScript:",
+    options:["Una Promise puede estar en estado pending, fulfilled o rejected.","async/await es syntactic sugar sobre Promises.","Una vez rechazada, una Promise puede volver a estado pending.","El método .catch() maneja el caso de Promise rechazada."],
+    correct:[0,1,3],
+    explanation:"Las Promises tienen tres estados definitivos: pending, fulfilled y rejected. async/await es azúcar sintáctico sobre Promises. .catch() maneja rechazos. Un estado resuelto no puede volver a pending." },
+  { id:31, type:"single", text:"¿Cuál es la forma correcta de manejar errores en una ruta async de Express?",
+    options:["No es necesario manejar errores en rutas async de Express.","Usar try/catch y responder con res.status(500).json() en el catch.","Usar un setTimeout alrededor de la lógica async.","Agregar .then().catch() después de llamar a la ruta."],
+    correct:1,
+    explanation:"En rutas async de Express se debe usar try/catch. En el catch, se responde con un código de error apropiado (500). Sin esto, los errores no son capturados y el cliente queda sin respuesta." },
+  { id:32, type:"match", text:"Relacioná cada tag HTML semántico con su propósito.",
+    pairs:[
+      {key:"<header>", value:"Encabezado de la página o sección"},
+      {key:"<nav>", value:"Bloque de enlaces de navegación"},
+      {key:"<main>", value:"Contenido principal del documento"},
+      {key:"<footer>", value:"Pie de página o sección"}],
+    explanation:"HTML semántico usa elementos que describen su propósito: header para encabezados, nav para navegación, main para contenido principal, footer para pie. Esto mejora accesibilidad y SEO." },
+  { id:33, type:"single", text:"¿Qué devuelve Sequelize cuando se llama a findOne() y no existe ningún registro que coincida?",
+    options:["Lanza una excepción automáticamente.","Devuelve null.","Devuelve un array vacío [].","Devuelve undefined."],
+    correct:1,
+    explanation:"findOne() devuelve null cuando no encuentra ningún registro. Por eso siempre se debe verificar if (!result) antes de usar el valor. findAll() en cambio devuelve [] si no hay resultados." },
+  { id:34, type:"multi", text:"Seleccioná todas las afirmaciones correctas sobre el DOM:",
+    options:["El DOM es una representación en forma de árbol del documento HTML.","JavaScript puede modificar el DOM para cambiar el contenido sin recargar la página.","El DOM solo puede leerse, no modificarse desde JavaScript.","document.querySelector() devuelve el primer elemento que coincida con el selector CSS."],
+    correct:[0,1,3],
+    explanation:"El DOM representa el HTML como árbol de nodos que JS puede leer Y modificar dinámicamente. querySelector() usa selectores CSS y devuelve el primer elemento encontrado (o null si no existe)." },
+  { id:35, type:"single", text:"¿Cuál es el error conceptual en este código?",
+    code:`app.post("/login", (req, res) => {\n  const { usuario, password } = req.body\n  if (usuario === "admin" && password === "1234") {\n    res.json({ ok: true })\n  }\n})`,
+    options:["El método HTTP debería ser GET.","Si las credenciales son incorrectas, el servidor nunca envía respuesta al cliente.","No se puede desestructurar req.body.","El código es correcto."],
+    correct:1,
+    explanation:"Si la condición del if no se cumple (credenciales incorrectas), no hay respuesta alternativa. El servidor nunca respondería al cliente, dejando la petición colgada. Siempre debe haber respuesta para todos los caminos posibles." },
+  { id:36, type:"single", text:"¿Qué hace el siguiente bloque CSS?",
+    code:`.contenedor {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n}`,
+    options:["Centra el texto dentro del contenedor.","Distribuye los hijos horizontalmente con espacio entre ellos y los alinea verticalmente al centro.","Hace que el contenedor ocupe el 100% del ancho.","Ordena los elementos hijos en forma de grilla."],
+    correct:1,
+    explanation:"display: flex activa flexbox. justify-content: space-between distribuye los elementos con espacio máximo entre ellos en el eje principal. align-items: center los centra en el eje cruzado (vertical)." },
+  { id:37, type:"open", text:"El siguiente código tiene dos errores conceptuales. Identificalos y explicá cómo corregirlos.",
+    code:`app.get("/users", async (req, res) => {\n  const users = await db.query("SELECT * FROM users")\n  res.send(users)\n})\n\napp.get("/users", (req, res) => {\n  res.json({ mensaje: "ok" })\n})`,
+    explanation:"Problemas: (1) Se define dos veces la ruta GET /users. Express usa la primera definición, la segunda nunca se ejecutará. (2) La primera ruta usa SQL directo mezclado con lógica HTTP, sin manejo de errores (falta try/catch). Correcciones: eliminar la ruta duplicada, encapsular el acceso a datos en un servicio/repositorio, y agregar try/catch." },
+  { id:38, type:"single", text:"¿Cuál es la diferencia entre let, const y var en JavaScript?",
+    options:["No hay diferencia, los tres son intercambiables.","var tiene scope de función y permite redeclaración; let y const tienen scope de bloque; const no puede reasignarse.","const no puede usarse dentro de funciones.","let y var son iguales; const es solo para objetos."],
+    correct:1,
+    explanation:"var tiene scope de función y puede redeclararse (propenso a bugs). let y const tienen scope de bloque. const no permite reasignación, aunque el contenido de objetos/arrays sí puede mutarse." },
+  { id:39, type:"single", text:"Una aplicación web muestra el listado de productos. El equipo quiere evitar que el navegador acceda directamente a la base de datos y aplicar reglas como 'mostrar solo productos activos'. ¿Qué arquitectura es más adecuada?",
+    options:["Guardar todo el catálogo en HTML estático para evitar llamadas al servidor.","Usar CSS para filtrar los productos activos antes de mostrarlos.","Delegar en el backend la consulta a datos y la aplicación de reglas antes de responder al cliente.","Hacer que el frontend consulte directamente la base de datos."],
+    correct:2,
+    explanation:"El backend debe mediar entre cliente y persistencia, aplicando reglas de negocio y devolviendo solo la información que corresponde. El acceso directo desde el navegador a la base de datos es un antipatrón de seguridad." },
+  { id:40, type:"single", text:"¿Qué sucede si se llama a next() dentro de un middleware de Express?",
+    options:["La petición se termina y se envía una respuesta vacía.","Se pasa el control al siguiente middleware o ruta registrada.","Se reinicia el servidor.","Se redirige al cliente a la ruta raíz."],
+    correct:1,
+    explanation:"next() en Express pasa el control al siguiente middleware o ruta en la cadena. Si no se llama a next() ni a res.send()/res.json(), la petición queda colgada sin respuesta." },
+];
+
+const LETTERS = ["A","B","C","D","E","F"];
+const POS_LABELS = ["Primero","Segundo","Tercero","Cuarto","Quinto","Sexto","Séptimo"];
+const TYPE_LABEL = { single:"Opción única", multi:"Una o más opciones", match:"Relacionar", order:"Ordenar", open:"Respuesta abierta" };
+
+function shuffle(arr){
+  const a = [...arr];
+  for(let i = a.length-1; i > 0; i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+
+function prepareQuestions(){
+  return shuffle(ALL_QUESTIONS).map(q => {
+    if(q.type === "single"){
+      const idx = q.options.map((o,i) => ({ text:o, origIdx:i }));
+      const s = shuffle(idx);
+      return { ...q, options:s.map(o=>o.text), correct:s.findIndex(o=>o.origIdx===q.correct) };
+    }
+    if(q.type === "multi"){
+      const idx = q.options.map((o,i) => ({ text:o, origIdx:i }));
+      const s = shuffle(idx);
+      return { ...q, options:s.map(o=>o.text), correct:q.correct.map(ci=>s.findIndex(o=>o.origIdx===ci)) };
+    }
+    return { ...q };
+  });
+}
+
+// ═══ STATE ═══
+let questions = prepareQuestions();
+let matchValues = questions.map(q => q.type === "match" ? shuffle(q.pairs.map(p=>p.value)) : []);
+let cur = 0;
+let answers = {};
+let submitted = {};
+let showScore = false;
+
+function isCorrect(qi){
+  const q = questions[qi]; const a = answers[qi];
+  if(q.type === "single") return a === q.correct;
+  if(q.type === "multi"){
+    if(!a) return false;
+    return [...a].sort().join() === [...q.correct].sort().join();
+  }
+  if(q.type === "match"){
+    if(!a) return false;
+    return q.pairs.every((p,i)=> a[i] === p.value);
+  }
+  if(q.type === "order"){
+    if(!a) return false;
+    return q.correct.every((c,i)=> a[i] === c);
+  }
+  return false;
+}
+
+function getScore(){
+  let s = 0;
+  questions.forEach((q,qi) => { if(q.type !== "open" && submitted[qi] && isCorrect(qi)) s++; });
+  const openCount = questions.filter(q => q.type === "open").length;
+  const autoTotal = questions.length - openCount;
+  const pct = autoTotal > 0 ? Math.round((s/autoTotal)*100) : 0;
+  return { s, openCount, autoTotal, pct };
+}
+
+function reset(){
+  questions = prepareQuestions();
+  matchValues = questions.map(q => q.type === "match" ? shuffle(q.pairs.map(p=>p.value)) : []);
+  cur = 0; answers = {}; submitted = {}; showScore = false;
+  render();
+}
+
+const root = document.getElementById("root");
+
+function render(){
+  if(showScore){ renderScore(); return; }
+  renderQuiz();
+}
+
+function escapeHtml(s){
+  return String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+}
+
+function renderQuiz(){
+  const q = questions[cur];
+  const done = !!submitted[cur];
+  const sel = answers[cur];
+  const { s, autoTotal } = getScore();
+  const answeredCount = Object.keys(submitted).length;
+
+  let html = `
+    <div class="topbar">
+      <span>Pregunta ${cur+1} / ${questions.length}</span>
+      <span class="right"><span class="num">${s}</span> correctas · ${answeredCount} respondidas</span>
+    </div>
+    <div class="progress"><div style="width:${((cur+1)/questions.length)*100}%"></div></div>
+
+    <div class="card anim" key="${cur}">
+      <div class="card-deco"></div>
+      <span class="badge ${q.type}">${TYPE_LABEL[q.type]}</span>
+      <div class="qtext">${escapeHtml(q.text)}</div>
+      ${q.code ? `<pre class="code">${escapeHtml(q.code)}</pre>` : ""}
+  `;
+
+  if(q.type === "single"){
+    html += q.options.map((opt,oi) => {
+      let cls = "opt";
+      if(done){
+        if(oi === q.correct) cls += " right locked";
+        else if(sel === oi) cls += " wrong locked";
+        else cls += " locked";
+      } else if(sel === oi) cls += " selected";
+      return `<div class="${cls}" data-action="single" data-oi="${oi}">
+        <span class="opt-letter">${LETTERS[oi]}.</span>
+        <span class="opt-text">${escapeHtml(opt)}</span>
+      </div>`;
+    }).join("");
+  }
+  else if(q.type === "multi"){
+    html += `<div class="hint">Podés seleccionar más de una opción</div>`;
+    html += q.options.map((opt,oi) => {
+      const s2 = (sel || []).includes(oi);
+      let cls = "opt";
+      if(done){
+        cls += " locked";
+        if(q.correct.includes(oi)) cls += " right";
+        else if(s2) cls += " wrong";
+      } else if(s2) cls += " selected";
+      return `<div class="${cls}" data-action="multi" data-oi="${oi}">
+        <div class="checkbox"></div>
+        <span class="opt-text">${escapeHtml(opt)}</span>
+      </div>`;
+    }).join("");
+  }
+  else if(q.type === "match"){
+    html += `<div class="hint">Para cada concepto, seleccioná su descripción</div>`;
+    html += q.pairs.map((pair,pi) => {
+      const uv = (sel || {})[pi] || "";
+      const ok = done && uv === pair.value;
+      const bad = done && uv !== pair.value;
+      const cls = ok ? "dropdown right" : bad ? "dropdown wrong" : "dropdown";
+      const opts = matchValues[cur].map(v =>
+        `<option value="${escapeHtml(v)}" ${uv===v?"selected":""}>${escapeHtml(v)}</option>`
+      ).join("");
+      return `<div class="pair">
+        <div class="pair-key">${escapeHtml(pair.key)}</div>
+        <select class="${cls}" data-action="match" data-pi="${pi}" ${done?"disabled":""}>
+          <option value="">— Seleccioná —</option>
+          ${opts}
+        </select>
+      </div>`;
+    }).join("");
+  }
+  else if(q.type === "order"){
+    html += `<div class="hint">Para cada posición, seleccioná el paso que corresponde</div>`;
+    html += POS_LABELS.slice(0, q.steps.length).map((pos,pi) => {
+      const uv = (sel || [])[pi];
+      const ok = done && uv === q.correct[pi];
+      const bad = done && uv !== q.correct[pi] && uv !== null && uv !== undefined;
+      const cls = ok ? "dropdown right" : bad ? "dropdown wrong" : "dropdown";
+      const val = (uv !== undefined && uv !== null) ? uv : "";
+      const opts = q.steps.map((step,si) =>
+        `<option value="${si}" ${val===si?"selected":""}>${escapeHtml(step)}</option>`
+      ).join("");
+      return `<div class="pair">
+        <div class="pair-pos">${pos}</div>
+        <select class="${cls}" data-action="order" data-pi="${pi}" ${done?"disabled":""}>
+          <option value="">— Seleccioná —</option>
+          ${opts}
+        </select>
+      </div>`;
+    }).join("");
+    if(done){
+      html += `<div class="order-correct">
+        <strong>Orden correcto</strong>
+        ${q.correct.map(ci => escapeHtml(q.steps[ci])).join(" → ")}
+      </div>`;
+    }
+  }
+  else if(q.type === "open"){
+    html += `<div class="hint">Escribí tu respuesta e identificá los problemas</div>`;
+    html += `<textarea data-action="open" placeholder="Analizá el código e identificá los problemas..." ${done?"disabled":""}>${sel ? escapeHtml(sel) : ""}</textarea>`;
+  }
+
+  if(done){
+    let fbCls, fbTitle;
+    if(q.type === "open"){
+      fbCls = "open";
+      fbTitle = "📋 Respuesta esperada";
+    } else if(isCorrect(cur)){
+      fbCls = "right";
+      fbTitle = "✓ Correcto";
+    } else {
+      fbCls = "wrong";
+      fbTitle = "✗ Incorrecto";
+    }
+    html += `<div class="feedback ${fbCls}">
+      <div class="feedback-title">${fbTitle}</div>
+      ${escapeHtml(q.explanation)}
+    </div>`;
+  } else {
+    html += `<div style="margin-top:18px"><button class="btn btn-primary" data-action="submit">Verificar respuesta</button></div>`;
+  }
+
+  // dots
+  let dotsHtml = "";
+  questions.forEach((q2,qi) => {
+    let dCls = "dot";
+    if(qi === cur) dCls += " cur";
+    else if(q2.type === "open" && submitted[qi]) dCls += " open";
+    else if(submitted[qi] && isCorrect(qi)) dCls += " ok";
+    else if(submitted[qi]) dCls += " no";
+    dotsHtml += `<div class="${dCls}" data-action="goto" data-qi="${qi}" title="P${qi+1}"></div>`;
+  });
+
+  html += `
+    <div class="nav">
+      <button class="btn btn-ghost" data-action="prev" ${cur===0?"disabled":""}>← Anterior</button>
+      <div class="dots">${dotsHtml}</div>
+      ${cur < questions.length-1
+        ? `<button class="btn btn-primary" data-action="next">Siguiente →</button>`
+        : `<button class="btn btn-gold" data-action="finish">Ver resultados</button>`}
+    </div>
+    </div>
+  `;
+
+  root.innerHTML = html;
+  bindQuiz();
+}
+
+function bindQuiz(){
+  root.querySelectorAll("[data-action]").forEach(el => {
+    const action = el.dataset.action;
+
+    if(action === "single"){
+      el.addEventListener("click", () => {
+        if(submitted[cur]) return;
+        answers[cur] = parseInt(el.dataset.oi);
+        render();
+      });
+    }
+    else if(action === "multi"){
+      el.addEventListener("click", () => {
+        if(submitted[cur]) return;
+        const oi = parseInt(el.dataset.oi);
+        const p = answers[cur] || [];
+        answers[cur] = p.includes(oi) ? p.filter(x => x !== oi) : [...p, oi];
+        render();
+      });
+    }
+    else if(action === "match"){
+      el.addEventListener("change", e => {
+        const pi = parseInt(el.dataset.pi);
+        const a = answers[cur] || {};
+        a[pi] = e.target.value;
+        answers[cur] = a;
+      });
+    }
+    else if(action === "order"){
+      el.addEventListener("change", e => {
+        const pi = parseInt(el.dataset.pi);
+        const v = e.target.value === "" ? null : parseInt(e.target.value);
+        const q = questions[cur];
+        const p = answers[cur] || Array(q.steps.length).fill(null);
+        p[pi] = v;
+        answers[cur] = [...p];
+      });
+    }
+    else if(action === "open"){
+      el.addEventListener("input", e => { answers[cur] = e.target.value; });
+    }
+    else if(action === "submit"){
+      el.addEventListener("click", () => { submitted[cur] = true; render(); });
+    }
+    else if(action === "prev"){
+      el.addEventListener("click", () => { if(cur > 0){ cur--; render(); } });
+    }
+    else if(action === "next"){
+      el.addEventListener("click", () => { if(cur < questions.length-1){ cur++; render(); } });
+    }
+    else if(action === "finish"){
+      el.addEventListener("click", () => { showScore = true; render(); });
+    }
+    else if(action === "goto"){
+      el.addEventListener("click", () => { cur = parseInt(el.dataset.qi); showScore = false; render(); });
+    }
+  });
+}
+
+function getMessage(pct){
+  if(pct >= 90) return "Cosechaste casi todas las almas. La parca te ofrece un puesto. Calli aprueba.";
+  if(pct >= 70) return "Bastante bien para un mortal. Tu alma sigue siendo tuya... por ahora.";
+  if(pct >= 50) return "Vivís en el limbo entre el junior y el semi. Repasá antes de la próxima ronda.";
+  if(pct >= 30) return "El reaper te marcó. Volvé al material o preparate para una entrevista incómoda.";
+  return "Tu carrera de dev tiene la misma esperanza de vida que el negocio de reaper antes de YouTube. Repasá todo.";
+}
+
+function renderScore(){
+  const { s, openCount, autoTotal, pct } = getScore();
+  const cls = pct >= 70 ? "high" : pct >= 50 ? "mid" : "low";
+
+  let dotsHtml = "";
+  questions.forEach((q,qi) => {
+    let dc = "review-dot";
+    if(q.type === "open" && submitted[qi]) dc += " op";
+    else if(submitted[qi] && isCorrect(qi)) dc += " ok";
+    else if(submitted[qi]) dc += " no";
+    else dc += " skip";
+    dotsHtml += `<div class="${dc}" data-action="goto" data-qi="${qi}">${qi+1}</div>`;
+  });
+
+  root.innerHTML = `
+    <div class="card anim score-stage">
+      <div class="card-deco"></div>
+      <div class="eyebrow" style="justify-content:center; margin-bottom:6px">
+        <span style="background:var(--pink); width:28px; height:1px"></span>
+        Veredicto del Reaper
+        <span style="background:var(--pink); width:28px; height:1px"></span>
+      </div>
+      <div class="score-pct ${cls}">${pct}%</div>
+      <div class="score-msg">${getMessage(pct)}</div>
+
+      <div class="stat-grid">
+        <div class="stat ok"><div class="num">${s}</div><div class="lab">Correctas</div></div>
+        <div class="stat no"><div class="num">${autoTotal - s}</div><div class="lab">Incorrectas</div></div>
+        <div class="stat op"><div class="num">${openCount}</div><div class="lab">Abiertas</div></div>
+      </div>
+
+      <div class="review-dots">${dotsHtml}</div>
+
+      <div class="actions">
+        <button class="btn btn-ghost" data-action="review">Revisar respuestas</button>
+        <button class="btn btn-primary" data-action="restart">Nuevo intento</button>
+      </div>
+    </div>
+  `;
+
+  root.querySelectorAll("[data-action]").forEach(el => {
+    const a = el.dataset.action;
+    if(a === "goto") el.addEventListener("click", () => { cur = parseInt(el.dataset.qi); showScore = false; render(); });
+    else if(a === "review") el.addEventListener("click", () => { cur = 0; showScore = false; render(); });
+    else if(a === "restart") el.addEventListener("click", reset);
+  });
+}
+
+render();
+</script>
+</body>
+</html>
