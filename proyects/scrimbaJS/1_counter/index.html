@@ -3,13 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
     <link rel="stylesheet" href="index.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anta&display=swap" rel="stylesheet">
+    <title>Document</title>
 </head>
 <body>
-    <h1> Counter </h1>
-    <h1 id="counter">0</h1>
-    <button id="increment" onclick="increment()">Increment</button>
+    <h2 id="title">ARKNIGHTS: Contador</h2>
+    <h2 id="num_cnt">0</h2>
+    <button id="add" onclick="increment()">+</button>
+    <button id="rest" onclick="rest()">-</button>
+    <button id="save" onclick="save()">Save</button>
+    <button id="reset" onclick="reset()">Reset</button>
+    <div id="historial">
+        <p>Registro: </p>
+    </div>
+    <script src="index.js"></script>
 </body>
-<script src="index.js"></script>
 </html>
